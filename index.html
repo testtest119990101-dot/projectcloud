@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكليفي - عرض المشروع</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .student-info {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .student-info p {
+            color: #555;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .student-info strong {
+            color: #667eea;
+        }
+
+        .platform {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .platform-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .status {
+            color: #4caf50;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .success {
+            color: #4caf50;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* ===== تنسيق نموذج الإدخال أسفل الصفحة ===== */
+        #productForm {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        #productForm input {
+            width: 250px;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 1em;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        #productForm button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎓 تكليفي الجامعي</h1>
+
+        <div class="student-info">
+            <p><strong>الطالب:</strong> عبدالله الهادي </p>
+            <p><strong>التخصص:</strong> هندسة البرمجيات</p>
+            <p><strong>المدينة:</strong> صنعاء </p>
+        </div>
+
+        <h2 style="color: #667eea; margin: 30px 0;">المنصات المستخدمة:</h2>
+
+        <div class="platform">
+            <div class="platform-name">1️⃣ GitHub Pages</div>
+            <p>منصة قوية وموثوقة</p>
+            <a href="http://">1</a>
+            <div class="status">✅ مرفوع</div>
+        </div>
+
+        <div class="platform">
+            <div class="platform-name">2️⃣ Netlify</div>
+            <p>سهل وسريع جداً</p>
+            <a href="http://">2</a>
+            <div class="status">✅ مرفوع</div>
+        </div>
+
+        <div class="platform">
+            <div class="platform-name">3️⃣ Infinity Free</div>
+            <p>يدعم PHP والقواعد</p>
+            <a href="http://">3</a>
+
+            <div class="status">✅ مرفوع</div>
+        </div>
+
+        <div class="platform">
+            <div class="platform-name">4️⃣ Firebase Hosting</div>
+            <p>احترافي وموثوق</p>
+            <a href="http://">4</a>
+            <div class="status">✅ مرفوع</div>
+        </div>
+
+        <div class="platform">
+            <div class="platform-name">5️⃣ Docker</div>
+            <p>حاويات تطبيقات</p>
+            <a href="http://">5</a>
+            <div class="status">✅ جاهز</div>
+        </div>
+
+        <button onclick="showMessage()">اضغط هنا</button>
+        <div id="message"></div>
+
+        <p class="success" style="margin-top: 30px;">✨ شكراً على المتابعة!</p>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById('message').innerHTML = '✅ هذا المشروع تم رفعه على 5 منصات مختلفة!';
+        }
+    </script>
+    <h1>Add product</h1>
+
+    <form id="productForm">
+        <input type="text" id="productName" placeholder="Product Name" required /><br /><br />
+        <input type="number" id="productPrice" placeholder="Price" required /><br /><br />
+        <button type="submit">Add Product</button>
+    </form>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGuzWOsHW259zCAhhkOeYXXuqD40FKr2Y",
+            authDomain: "seboys3-5a464.firebaseapp.com",
+            projectId: "seboys3-5a464",
+            storageBucket: "seboys3-5a464.firebasestorage.app",
+            messagingSenderId: "573804549520",
+            appId: "1:573804549520:web:0e22e45f9799c1d1320f15"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // التعامل مع الفورم
+        const form = document.getElementById("productForm");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            console.log("Form submitted!"); // << هذه الرسالة ستظهر في Console لتأكيد عمل الحدث
+
+            const name = document.getElementById("productName").value;
+            const price = parseFloat(document.getElementById("productPrice").value);
+
+            try {
+                await db.collection("products").add({ name, price });
+                alert("✅ Product added successfully!");
+                form.reset();
+            } catch (err) {
+                alert("❌ Error: " + err.message);
+            }
+        });
+    </script>
+</body>
+
+</html>
